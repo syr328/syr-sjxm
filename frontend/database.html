@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：MySQL 数据库连接测试页面
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 | 华为商城 App</title>
+  <link rel="stylesheet" href="css/sang_style.css">
+  <link rel="stylesheet" href="css/sang_database.css">
+</head>
+<body>
+  <canvas class="sang_canvas"></canvas>
+  <div class="sang_glow"></div>
+
+  <main class="sang_main sang_db_main">
+    <header class="sang_db_header">
+      <a class="sang_db_back" href="index.html">← 返回首页</a>
+      <h1 class="sang_title sang_db_title">数据库连接测试</h1>
+      <p class="sang_desc">输入 MySQL 数据库用户名与密码，测试后端能否成功连接数据库。数据库主机地址读取自后端 .env 中的 DB_HOST。</p>
+    </header>
+
+    <section class="sang_db_panel">
+      <form id="sang_db_form" class="sang_db_form" autocomplete="off">
+        <label class="sang_db_field">
+          <span>数据库用户名</span>
+          <input id="sang_db_user" type="text" name="user" placeholder="请输入数据库用户名" required>
+        </label>
+
+        <label class="sang_db_field">
+          <span>数据库密码</span>
+          <input id="sang_db_password" type="password" name="password" placeholder="请输入数据库密码" required>
+        </label>
+
+        <button id="sang_db_submit" class="sang_db_btn" type="submit">测试连接</button>
+      </form>
+
+      <div id="sang_db_status" class="sang_db_status">尚未测试连接，请填写用户名与密码后点击「测试连接」。</div>
+    </section>
+
+    <footer class="sang_footer">
+      <span>桑英锐 · 24006380212</span>
+      <span>高级网页设计 · 2026</span>
+    </footer>
+  </main>
+
+  <script src="js/sang_canvas.js"></script>
+  <script src="js/sang_database.js"></script>
+</body>
+</html>

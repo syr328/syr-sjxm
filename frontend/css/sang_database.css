@@ -1,0 +1,160 @@
+/*
+ * 姓名：桑英锐 | 学号：24006380212 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：数据库连接测试页面样式
+ */
+
+.sang_db_main {
+  max-width: 760px;
+  gap: 36px;
+}
+
+.sang_db_header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: sang_fade_up 0.8s ease both;
+}
+
+.sang_db_back {
+  width: fit-content;
+  font-size: 14px;
+  color: var(--sang_muted);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.sang_db_back:hover {
+  color: var(--sang_red_soft);
+  transform: translateX(-4px);
+}
+
+.sang_db_title {
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+/* 表单卡片 */
+.sang_db_panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 30px;
+  border: 1px solid var(--sang_line);
+  border-radius: 20px;
+  background: var(--sang_card);
+  backdrop-filter: blur(12px);
+  animation: sang_fade_up 0.8s 0.12s ease both;
+}
+
+.sang_db_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sang_db_field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--sang_muted);
+}
+
+.sang_db_field input {
+  padding: 14px 16px;
+  border: 1px solid var(--sang_line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--sang_text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.sang_db_field input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.sang_db_field input:focus {
+  border-color: rgba(230, 0, 45, 0.7);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 4px rgba(230, 0, 45, 0.14);
+}
+
+.sang_db_btn {
+  margin-top: 6px;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #ff2d55, var(--sang_red));
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.sang_db_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(230, 0, 45, 0.28);
+}
+
+.sang_db_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 状态提示 */
+.sang_db_status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px dashed var(--sang_line);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sang_muted);
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.sang_db_status strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sang_db_status--loading {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sang_db_status--success {
+  border-style: solid;
+  border-color: rgba(0, 200, 120, 0.5);
+  background: rgba(0, 200, 120, 0.08);
+  color: #56e0a5;
+}
+
+.sang_db_status--error {
+  border-style: solid;
+  border-color: rgba(255, 77, 106, 0.55);
+  background: rgba(255, 77, 106, 0.08);
+  color: #ff8a9d;
+}
+
+.sang_db_detail {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  word-break: break-all;
+}
+
+@media (max-width: 560px) {
+  .sang_db_panel {
+    padding: 22px;
+  }
+}

@@ -32,6 +32,10 @@
 
 ## 运行方式
 
+方式一：双击根目录下的 `start.bat`，自动检测并安装依赖后启动后端服务。
+
+方式二：手动启动。
+
 1. 安装后端依赖（在 `backend/` 目录下）：
 
 ```bash
@@ -46,6 +50,6 @@ cnpm i
 node sang_server.js
 ```
 
-4. 浏览器访问：<http://localhost:8212>
+4. 浏览器访问：<http://localhost:8212>，数据库连接测试页：<http://localhost:8212/database.html>
 
 后端通过 `express.static` 托管 `frontend/` 目录，页面与接口同端口（8212）访问，接口统一以 `/api/` 为前缀。

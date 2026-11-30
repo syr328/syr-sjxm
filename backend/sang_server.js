@@ -27,6 +27,10 @@ sang_app.use((sang_req, sang_res, sang_next) => {
 // 托管前端静态页面
 sang_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
+// 业务接口路由（统一 /api 前缀）
+const sang_database_route = require('./routes/sang_database_route');
+sang_app.use('/api/sang_database', sang_database_route);
+
 // 统一 404 处理
 sang_app.use((sang_req, sang_res) => {
   console.error(`[404] ${sang_req.method} ${sang_req.originalUrl}`);
