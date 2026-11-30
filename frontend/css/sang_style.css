@@ -1,0 +1,312 @@
+/*
+ * 姓名：桑英锐 | 学号：24006380212 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：华为商城 App 首页样式（华为红主题 + 玻璃拟态卡片）
+ */
+
+:root {
+  --sang_red: #e6002d;
+  --sang_red_soft: #ff4d6a;
+  --sang_bg: #07070b;
+  --sang_text: #f4f5f7;
+  --sang_muted: rgba(255, 255, 255, 0.55);
+  --sang_line: rgba(255, 255, 255, 0.12);
+  --sang_card: rgba(255, 255, 255, 0.045);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--sang_bg);
+  color: var(--sang_text);
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 背景画布与光晕 */
+.sang_canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.sang_glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(230, 0, 45, 0.22), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(120, 0, 60, 0.24), transparent 46%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03), transparent 60%);
+}
+
+/* 主体容器 */
+.sang_main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 64px 28px 40px;
+}
+
+/* 头部信息 */
+.sang_header {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: sang_fade_up 0.9s ease both;
+}
+
+.sang_brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sang_muted);
+}
+
+.sang_brand_mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sang_red);
+  box-shadow: 0 0 14px rgba(230, 0, 45, 0.9);
+}
+
+.sang_brand_tag {
+  padding: 4px 12px;
+  border: 1px solid rgba(230, 0, 45, 0.55);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--sang_red_soft);
+  text-transform: none;
+}
+
+.sang_title {
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, #ffffff 18%, #ffb3c1 55%, var(--sang_red) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sang_desc {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--sang_muted);
+}
+
+/* 项目信息标签 */
+.sang_meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin-top: 6px;
+}
+
+.sang_meta li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--sang_line);
+  border-radius: 14px;
+  background: var(--sang_card);
+  backdrop-filter: blur(10px);
+}
+
+.sang_meta_label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--sang_muted);
+}
+
+.sang_meta strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 页面导航 */
+.sang_nav {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: sang_fade_up 0.9s 0.15s ease both;
+}
+
+.sang_nav_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--sang_line);
+}
+
+.sang_nav_head h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.sang_nav_count {
+  font-size: 13px;
+  color: var(--sang_muted);
+}
+
+.sang_nav_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.sang_nav_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 26px 30px;
+  border: 1px solid var(--sang_line);
+  border-radius: 18px;
+  background: var(--sang_card);
+  backdrop-filter: blur(12px);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sang_nav_card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, rgba(230, 0, 45, 0.22), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.sang_nav_card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(230, 0, 45, 0.6);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 22px 48px rgba(230, 0, 45, 0.18);
+}
+
+.sang_nav_card:hover::before {
+  opacity: 1;
+}
+
+.sang_nav_index {
+  position: relative;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--sang_red_soft);
+}
+
+.sang_nav_card h3 {
+  position: relative;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.sang_nav_card p {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--sang_muted);
+}
+
+.sang_nav_arrow {
+  position: relative;
+  margin-top: 6px;
+  font-size: 18px;
+  color: var(--sang_red_soft);
+  transition: transform 0.35s ease;
+}
+
+.sang_nav_card:hover .sang_nav_arrow {
+  transform: translateX(8px);
+}
+
+.sang_nav_tip {
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+/* 页脚 */
+.sang_footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 26px;
+  border-top: 1px solid var(--sang_line);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--sang_muted);
+  animation: sang_fade_up 0.9s 0.3s ease both;
+}
+
+/* 响应式 */
+@media (max-width: 880px) {
+  .sang_meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sang_main {
+    gap: 42px;
+    padding: 44px 20px 32px;
+  }
+
+  .sang_meta {
+    grid-template-columns: 1fr;
+  }
+
+  .sang_nav_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes sang_fade_up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "sang-huawei-mall-backend",
+  "version": "1.0.0",
+  "description": "华为商城 App 后端服务（Node.js + Express）",
+  "main": "sang_server.js",
+  "scripts": {
+    "start": "node sang_server.js",
+    "dev": "node sang_server.js"
+  },
+  "author": "桑英锐",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  }
+}
