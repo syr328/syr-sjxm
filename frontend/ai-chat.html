@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：AI 导购客服页（知识库问答 + 商品推荐）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 客服 | 华为商城</title>
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/sang_mobile.css">
+  <style>
+    .sang_chat_bar { bottom: 54px; }
+    .sang_msg_bubble .sang_rec_title { display: block; margin-top: 8px; font-size: 12px; color: #8b909a; }
+  </style>
+</head>
+<body>
+  <div class="sang_app" style="background:#f5f6f7;min-height:100vh;">
+    <header class="sang_topbar">
+      <a class="sang_topbar_back" href="home.html"><i class="ri-arrow-left-s-line"></i></a>
+      <h1 class="sang_topbar_title">AI 导购客服 · 小华</h1>
+      <span style="width:36px;"></span>
+    </header>
+
+    <div class="sang_chat_list" id="sang_chat_list">
+      <div class="sang_msg">
+        <span class="sang_msg_avatar"><i class="ri-robot-2-line"></i></span>
+        <div class="sang_msg_bubble">你好，我是华为商城 AI 导购客服「小华」👋
+我可以帮你查配送与售后政策，也能根据预算和需求推荐手机、笔记本、穿戴等产品。请问有什么可以帮你？</div>
+      </div>
+    </div>
+
+    <div class="sang_chat_quick" id="sang_quick">
+      <button type="button" data-q="退换货政策是怎样的？">退换货政策</button>
+      <button type="button" data-q="下单后多久发货？">发货时间</button>
+      <button type="button" data-q="支持分期付款吗？">分期付款</button>
+      <button type="button" data-q="推荐一款拍照好的手机">拍照手机推荐</button>
+      <button type="button" data-q="推荐适合学生的轻薄笔记本">学生笔记本</button>
+      <button type="button" data-q="积分怎么获得和使用？">积分规则</button>
+    </div>
+
+    <div class="sang_chat_bar">
+      <input id="sang_chat_input" type="text" placeholder="问问小华，例如：推荐一款 5000 元以内的手机" autocomplete="off">
+      <button id="sang_chat_send" class="sang_btn" type="button" style="padding:0 20px;height:38px;">发送</button>
+    </div>
+
+    <nav id="sang_tabbar"></nav>
+  </div>
+
+  <script src="js/sang_common.js"></script>
+  <script src="js/sang_ai_chat.js"></script>
+</body>
+</html>

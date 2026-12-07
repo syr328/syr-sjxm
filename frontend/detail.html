@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：商品详情页（商品信息、AI 评价摘要、用户评价、相关推荐）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>商品详情 | 华为商城</title>
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/sang_mobile.css">
+</head>
+<body>
+  <div class="sang_app" style="padding-bottom:86px;">
+    <header class="sang_topbar">
+      <a class="sang_topbar_back" href="javascript:history.back();"><i class="ri-arrow-left-s-line"></i></a>
+      <span class="sang_topbar_title">商品详情</span>
+      <a class="sang_topbar_action" href="search.html"><i class="ri-search-line"></i></a>
+    </header>
+
+    <div id="sang_detail">
+      <div class="sang_skeleton" style="height:320px;border-radius:0;"></div>
+    </div>
+
+    <!-- 底部操作栏 -->
+    <div class="sang_buybar">
+      <a class="sang_buybar_icon" href="ai-chat.html"><i class="ri-customer-service-2-line"></i>客服</a>
+      <a class="sang_buybar_icon" href="cart.html"><i class="ri-shopping-cart-2-line"></i>购物车</a>
+      <button class="sang_btn sang_btn--ghost" style="flex:1;" id="sang_add_cart" type="button">加入购物车</button>
+      <button class="sang_btn" style="flex:1;" id="sang_buy_now" type="button">立即购买</button>
+    </div>
+  </div>
+
+  <script src="js/sang_common.js"></script>
+  <script src="js/sang_detail.js"></script>
+</body>
+</html>

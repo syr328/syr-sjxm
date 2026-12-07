@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：后台管理员登录页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录 | 华为商城</title>
+  <link rel="stylesheet" href="../css/remixicon.css">
+  <link rel="stylesheet" href="../css/sang_admin.css">
+</head>
+<body>
+  <div class="sang_admin_login">
+    <form class="sang_admin_login_box" id="sang_admin_login_form">
+      <h1><i class="ri-honor-of-kings-fill"></i>华为商城后台</h1>
+      <p>管理员登录后可管理商品、分类与用户</p>
+
+      <div class="sang_admin_field">
+        <i class="ri-user-3-line"></i>
+        <input id="sang_username" type="text" placeholder="管理员账号" autocomplete="username" required>
+      </div>
+      <div class="sang_admin_field">
+        <i class="ri-lock-2-line"></i>
+        <input id="sang_password" type="password" placeholder="密码" autocomplete="current-password" required>
+      </div>
+      <div class="sang_admin_captcha">
+        <input id="sang_captcha" type="text" maxlength="4" placeholder="图形验证码" required>
+        <div class="sang_admin_captcha_img" id="sang_captcha_img" title="点击刷新验证码"></div>
+      </div>
+
+      <button class="sang_admin_btn" id="sang_admin_login_btn" type="submit">登录后台</button>
+      <p style="margin-top:16px;text-align:center;">演示账号：sangadmin / 123456</p>
+      <p style="text-align:center;"><a href="../home.html" style="color:#cf0a2c;">返回商城首页</a></p>
+    </form>
+  </div>
+
+  <script src="../js/sang_admin.js"></script>
+  <script>
+    /* 姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+    (function () {
+      'use strict';
+      if (sangAdmin.getToken()) {
+        location.href = 'dashboard.html';
+        return;
+      }
+
+      let sang_captcha_id = '';
+
+      async function sang_loadCaptcha() {
+        const sang_box = document.getElementById('sang_captcha_img');
+        sang_box.innerHTML = '<i class="ri-loader-4-line" style="color:#b0b3ba;"></i>';
+        try {
+          const sang_data = await sangAdmin.api('/api/sang_user/captcha', { auth: false });
+          sang_captcha_id = sang_data.captchaId;
+          sang_box.innerHTML = sang_data.svg;
+        } catch (sang_err) {
+          console.error('[验证码加载失败]', sang_err);
+          sang_box.innerHTML = '<span style="font-size:12px;color:#8b909a;">点击重试</span>';
+        }
+      }
+
+      document.getElementById('sang_captcha_img').addEventListener('click', sang_loadCaptcha);
+
+      document.getElementById('sang_admin_login_form').addEventListener('submit', async (sang_event) => {
+        sang_event.preventDefault();
+        const sang_btn = document.getElementById('sang_admin_login_btn');
+        const sang_username = document.getElementById('sang_username').value.trim();
+        const sang_password = document.getElementById('sang_password').value;
+        const sang_captcha = document.getElementById('sang_captcha').value.trim();
+
+        if (!sang_username || !sang_password || !sang_captcha) {
+          sangAdmin.toast('请填写账号、密码和验证码');
+          return;
+        }
+
+        sang_btn.disabled = true;
+        sang_btn.textContent = '登录中…';
+        try {
+          const sang_data = await sangAdmin.api('/api/sang_admin/login', {
+            method: 'POST',
+            auth: false,
+            body: {
+              username: sang_username,
+              password: sang_password,
+              captchaId: sang_captcha_id,
+              captcha: sang_captcha
+            }
+          });
+          sangAdmin.setLogin(sang_data.token, sang_data.user);
+          sangAdmin.toast('登录成功');
+          setTimeout(() => {
+            location.href = 'dashboard.html';
+          }, 400);
+        } catch (sang_err) {
+          console.error('[后台登录失败]', sang_err);
+          sangAdmin.toast(sang_err.message);
+          document.getElementById('sang_captcha').value = '';
+          sang_loadCaptcha();
+        } finally {
+          sang_btn.disabled = false;
+          sang_btn.textContent = '登录后台';
+        }
+      });
+
+      sang_loadCaptcha();
+    })();
+  </script>
+</body>
+</html>

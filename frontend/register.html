@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：用户注册页（图形验证码、密码确认）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>注册 | 华为商城</title>
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/sang_mobile.css">
+  <style>
+    .sang_login_hero { padding: 40px 28px 16px; }
+    .sang_login_hero h1 { font-size: 24px; }
+    .sang_login_hero p { color: #8b909a; font-size: 13px; margin-top: 6px; }
+    .sang_login_card { background: #fff; border-radius: 16px; margin: 0 14px; padding: 20px 16px; }
+    .sang_login_footer { text-align: center; margin-top: 18px; font-size: 13px; color: #8b909a; }
+    .sang_login_footer a { color: var(--sang_red); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="sang_app" style="background:#f5f6f7;min-height:100vh;">
+    <header class="sang_topbar" style="background:transparent;border:none;">
+      <a class="sang_topbar_back" href="login.html"><i class="ri-arrow-left-s-line"></i></a>
+      <h1 class="sang_topbar_title">注册账号</h1>
+      <span style="width:36px;"></span>
+    </header>
+
+    <div class="sang_login_hero">
+      <h1>创建账号</h1>
+      <p>注册后即可下单、收藏与使用 AI 客服</p>
+    </div>
+
+    <form class="sang_login_card sang_form" id="sang_register_form">
+      <div class="sang_field">
+        <i class="ri-user-3-line"></i>
+        <input id="sang_username" type="text" placeholder="用户名（3-20 位字母/数字/下划线）" required>
+      </div>
+      <div class="sang_field">
+        <i class="ri-contacts-book-2-line"></i>
+        <input id="sang_nickname" type="text" placeholder="昵称（选填）">
+      </div>
+      <div class="sang_field">
+        <i class="ri-smartphone-line"></i>
+        <input id="sang_phone" type="tel" maxlength="11" placeholder="手机号（选填）">
+      </div>
+      <div class="sang_field">
+        <i class="ri-lock-2-line"></i>
+        <input id="sang_password" type="password" placeholder="密码（至少 6 位）" required>
+      </div>
+      <div class="sang_field">
+        <i class="ri-lock-password-line"></i>
+        <input id="sang_password2" type="password" placeholder="确认密码" required>
+      </div>
+      <div class="sang_captcha_row">
+        <input id="sang_captcha" type="text" maxlength="4" placeholder="图形验证码" required>
+        <div class="sang_captcha_img" id="sang_captcha_img" title="点击刷新验证码"></div>
+      </div>
+      <button class="sang_btn sang_btn--block" id="sang_register_btn" type="submit" style="margin-top:18px;">注册</button>
+      <div class="sang_login_footer">
+        已有账号？<a href="login.html">去登录</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/sang_common.js"></script>
+  <script src="js/sang_register.js"></script>
+</body>
+</html>

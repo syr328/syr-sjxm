@@ -1,0 +1,136 @@
+/*
+ * 姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：后台管理系统样式（侧边栏、数据卡片、表格、弹窗、表单、图表）
+ */
+:root {
+  --sang_red: #cf0a2c;
+  --sang_red_dark: #a80722;
+  --sang_bg: #f4f5f7;
+  --sang_line: #eceef1;
+  --sang_text: #23262b;
+  --sang_muted: #8b909a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--sang_bg);
+  color: var(--sang_text);
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
+
+/* 布局 */
+.sang_admin { display: flex; min-height: 100vh; }
+.sang_admin_aside {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 220px; z-index: 20;
+  background: #14161c; color: #cfd3db; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px;
+}
+.sang_admin_logo { padding: 8px 12px 20px; color: #fff; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.sang_admin_logo i { color: #ff4d64; font-size: 22px; }
+.sang_admin_logo span { font-size: 11px; font-weight: 400; color: #7d8492; display: block; }
+.sang_admin_nav { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 9px; font-size: 14px; color: #cfd3db; }
+.sang_admin_nav:hover { background: rgba(255,255,255,.06); color: #fff; }
+.sang_admin_nav--active { background: var(--sang_red); color: #fff; }
+.sang_admin_nav i { font-size: 18px; }
+.sang_admin_aside .sang_admin_gap { flex: 1; }
+
+.sang_admin_main { flex: 1; margin-left: 220px; padding: 20px 26px 40px; min-width: 0; }
+.sang_admin_topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.sang_admin_topbar h1 { font-size: 21px; margin: 0; }
+.sang_admin_topbar .sang_admin_user { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--sang_muted); }
+.sang_admin_user img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+
+/* 卡片 */
+.sang_admin_cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.sang_admin_card { background: #fff; border-radius: 12px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(20,24,32,.04); }
+.sang_admin_card .sang_admin_card_label { font-size: 12px; color: var(--sang_muted); }
+.sang_admin_card .sang_admin_card_value { margin-top: 8px; font-size: 24px; font-weight: 700; }
+.sang_admin_card .sang_admin_card_value small { font-size: 12px; color: var(--sang_muted); font-weight: 400; margin-left: 4px; }
+.sang_admin_card--red { background: linear-gradient(135deg, #f2453d, #c9071f); color: #fff; }
+.sang_admin_card--red .sang_admin_card_label { color: rgba(255,255,255,.8); }
+
+/* 图表 */
+.sang_admin_charts { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 16px; }
+.sang_admin_panel { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 10px rgba(20,24,32,.04); }
+.sang_admin_panel h2 { font-size: 15px; margin: 0 0 10px; }
+.sang_admin_chart { width: 100%; height: 300px; }
+.sang_admin_chart--sm { height: 260px; }
+
+/* 工具栏 */
+.sang_admin_toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.sang_admin_search { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #fff; border: 1px solid var(--sang_line); border-radius: 9px; }
+.sang_admin_search input { border: none; outline: none; font-size: 13px; width: 220px; background: transparent; }
+.sang_admin_toolbar .sang_admin_spacer { flex: 1; }
+
+/* 按钮 */
+.sang_admin_btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border: none; border-radius: 9px; background: var(--sang_red); color: #fff; font-size: 13px; cursor: pointer; }
+.sang_admin_btn:hover { background: var(--sang_red_dark); }
+.sang_admin_btn--ghost { background: #fff; color: var(--sang_text); border: 1px solid var(--sang_line); }
+.sang_admin_btn--ghost:hover { background: #f7f8fa; }
+.sang_admin_btn--sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+.sang_admin_btn--danger { background: #fff; color: #d92d20; border: 1px solid #f5c6c2; }
+.sang_admin_btn--danger:hover { background: #fff3f2; }
+.sang_admin_btn:disabled { opacity: .55; cursor: not-allowed; }
+
+/* 表格 */
+.sang_admin_tablewrap { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(20,24,32,.04); }
+.sang_admin_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sang_admin_table th { text-align: left; padding: 13px 14px; background: #fafbfc; color: var(--sang_muted); font-weight: 600; white-space: nowrap; }
+.sang_admin_table td { padding: 12px 14px; border-top: 1px solid var(--sang_line); vertical-align: middle; }
+.sang_admin_table img.sang_admin_thumb { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; background: #f2f3f5; }
+.sang_admin_tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; background: #eef1f5; color: #5d626c; }
+.sang_admin_tag--on { background: #e8f7ee; color: #1a9d55; }
+.sang_admin_tag--off { background: #fdecea; color: #d92d20; }
+.sang_admin_actions { display: flex; gap: 6px; white-space: nowrap; }
+
+/* 分页 */
+.sang_admin_pager { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 12px 14px; font-size: 12px; color: var(--sang_muted); }
+
+/* 弹窗 */
+.sang_admin_modal { position: fixed; inset: 0; background: rgba(15,18,24,.45); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+.sang_admin_modal--show { display: flex; }
+.sang_admin_modal_box { width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; background: #fff; border-radius: 14px; padding: 20px 22px; }
+.sang_admin_modal_box h3 { margin: 0 0 16px; font-size: 17px; }
+.sang_admin_form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sang_admin_form .sang_admin_full { grid-column: 1 / -1; }
+.sang_admin_form label { display: block; font-size: 12px; color: var(--sang_muted); margin-bottom: 5px; }
+.sang_admin_form input, .sang_admin_form select, .sang_admin_form textarea {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--sang_line); border-radius: 8px; font-size: 13px; outline: none; font-family: inherit;
+}
+.sang_admin_form input:focus, .sang_admin_form select:focus, .sang_admin_form textarea:focus { border-color: var(--sang_red); }
+.sang_admin_form textarea { min-height: 64px; resize: vertical; }
+.sang_admin_modal_footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+/* 空态与提示 */
+.sang_admin_empty { padding: 46px 0; text-align: center; color: var(--sang_muted); font-size: 13px; }
+.sang_admin_toast { position: fixed; left: 50%; top: 24px; transform: translate(-50%, -16px); padding: 10px 18px; border-radius: 9px; background: rgba(30,33,40,.92); color: #fff; font-size: 13px; opacity: 0; pointer-events: none; transition: .25s; z-index: 99; }
+.sang_admin_toast--show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 登录页 */
+.sang_admin_login { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(1200px 600px at 20% 0%, #2a1620 0%, #14161c 55%, #0d0f13 100%); padding: 20px; }
+.sang_admin_login_box { width: 100%; max-width: 380px; background: #fff; border-radius: 16px; padding: 30px 28px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.sang_admin_login_box h1 { font-size: 21px; margin: 0; display: flex; align-items: center; gap: 8px; }
+.sang_admin_login_box h1 i { color: var(--sang_red); }
+.sang_admin_login_box p { font-size: 12px; color: var(--sang_muted); margin: 6px 0 20px; }
+.sang_admin_login_box .sang_admin_field { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border: 1px solid var(--sang_line); border-radius: 9px; margin-bottom: 12px; background: #fafbfc; }
+.sang_admin_login_box .sang_admin_field i { color: var(--sang_muted); }
+.sang_admin_login_box .sang_admin_field input { flex: 1; border: none; outline: none; background: transparent; font-size: 14px; }
+.sang_admin_captcha { display: flex; gap: 10px; margin-bottom: 16px; }
+.sang_admin_captcha input { flex: 1; height: 42px; padding: 0 12px; border: 1px solid var(--sang_line); border-radius: 9px; outline: none; font-size: 14px; }
+.sang_admin_captcha .sang_admin_captcha_img { width: 118px; height: 42px; border: 1px solid var(--sang_line); border-radius: 9px; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; background: #f6f6f6; }
+.sang_admin_captcha_img svg { width: 100%; height: 100%; }
+.sang_admin_login_box .sang_admin_btn { width: 100%; justify-content: center; height: 42px; }
+
+@media (max-width: 980px) {
+  .sang_admin_cards { grid-template-columns: repeat(2, 1fr); }
+  .sang_admin_charts { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .sang_admin_aside { width: 64px; padding: 14px 8px; }
+  .sang_admin_logo { padding: 6px 6px 16px; justify-content: center; }
+  .sang_admin_logo .sang_admin_logo_text, .sang_admin_nav span { display: none; }
+  .sang_admin_nav { justify-content: center; padding: 12px 0; }
+  .sang_admin_main { margin-left: 64px; padding: 16px 14px 30px; }
+  .sang_admin_tablewrap { overflow-x: auto; }
+}

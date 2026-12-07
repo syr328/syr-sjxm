@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：后台仪表盘页（数据总览与可视化图表）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 | 华为商城后台</title>
+  <link rel="stylesheet" href="../css/remixicon.css">
+  <link rel="stylesheet" href="../css/sang_admin.css">
+</head>
+<body>
+  <div class="sang_admin">
+    <aside class="sang_admin_aside" id="sang_admin_aside"></aside>
+    <main class="sang_admin_main">
+      <div class="sang_admin_topbar">
+        <h1 id="sang_admin_title">仪表盘</h1>
+        <div class="sang_admin_user" id="sang_admin_user"></div>
+      </div>
+
+      <section class="sang_admin_cards" id="sang_admin_cards">
+        <div class="sang_admin_card"><div class="sang_admin_card_label">商品总数</div><div class="sang_admin_card_value" id="sang_stat_product">-</div></div>
+        <div class="sang_admin_card"><div class="sang_admin_card_label">分类总数</div><div class="sang_admin_card_value" id="sang_stat_category">-</div></div>
+        <div class="sang_admin_card"><div class="sang_admin_card_label">注册用户</div><div class="sang_admin_card_value" id="sang_stat_user">-</div></div>
+        <div class="sang_admin_card"><div class="sang_admin_card_label">订单总数</div><div class="sang_admin_card_value" id="sang_stat_order">-</div></div>
+        <div class="sang_admin_card sang_admin_card--red"><div class="sang_admin_card_label">订单总金额</div><div class="sang_admin_card_value"><small>¥</small><span id="sang_stat_amount">-</span></div></div>
+      </section>
+
+      <section class="sang_admin_charts">
+        <div class="sang_admin_panel">
+          <h2>近 7 天订单趋势</h2>
+          <div class="sang_admin_chart" id="sang_chart_trend"></div>
+        </div>
+        <div class="sang_admin_panel">
+          <h2>订单状态分布</h2>
+          <div class="sang_admin_chart" id="sang_chart_status"></div>
+        </div>
+        <div class="sang_admin_panel">
+          <h2>热销商品 Top 5</h2>
+          <div class="sang_admin_chart sang_admin_chart--sm" id="sang_chart_top"></div>
+        </div>
+        <div class="sang_admin_panel">
+          <h2>分类商品分布</h2>
+          <div class="sang_admin_chart sang_admin_chart--sm" id="sang_chart_category"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/sang_admin.js"></script>
+  <script src="../js/sang_admin_dashboard.js"></script>
+</body>
+</html>

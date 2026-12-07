@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：用户登录页（图形验证码、登录后回跳）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>登录 | 华为商城</title>
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/sang_mobile.css">
+  <style>
+    .sang_login_hero { padding: 48px 28px 18px; }
+    .sang_login_hero .sang_login_logo { font-size: 18px; letter-spacing: 6px; font-weight: 800; color: #1a1a1a; }
+    .sang_login_hero h1 { font-size: 24px; margin-top: 18px; }
+    .sang_login_hero p { color: #8b909a; font-size: 13px; margin-top: 6px; }
+    .sang_login_card { background: #fff; border-radius: 16px; margin: 0 14px; padding: 20px 16px; }
+    .sang_login_footer { text-align: center; margin-top: 18px; font-size: 13px; color: #8b909a; }
+    .sang_login_footer a { color: var(--sang_red); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="sang_app" style="background:#f5f6f7;min-height:100vh;">
+    <div class="sang_login_hero">
+      <span class="sang_login_logo">HUAWEI</span>
+      <h1>欢迎回来</h1>
+      <p>登录华为商城，畅享智慧生活</p>
+    </div>
+
+    <form class="sang_login_card sang_form" id="sang_login_form">
+      <div class="sang_field">
+        <i class="ri-user-3-line"></i>
+        <input id="sang_username" type="text" placeholder="用户名" autocomplete="username" required>
+      </div>
+      <div class="sang_field">
+        <i class="ri-lock-2-line"></i>
+        <input id="sang_password" type="password" placeholder="密码" autocomplete="current-password" required>
+      </div>
+      <div class="sang_captcha_row">
+        <input id="sang_captcha" type="text" maxlength="4" placeholder="图形验证码" required>
+        <div class="sang_captcha_img" id="sang_captcha_img" title="点击刷新验证码"></div>
+      </div>
+      <button class="sang_btn sang_btn--block" id="sang_login_btn" type="submit" style="margin-top:18px;">登录</button>
+      <div class="sang_login_footer">
+        还没有账号？<a href="register.html">立即注册</a>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px dashed #eceef1;font-size:12px;color:#a0a4ad;">
+        演示账号：sangxiaoyu / 123456
+      </div>
+    </form>
+  </div>
+
+  <script src="js/sang_common.js"></script>
+  <script src="js/sang_login.js"></script>
+</body>
+</html>

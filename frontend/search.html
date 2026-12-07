@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：商品搜索页（搜索历史、热门关键词、搜索结果）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>搜索 | 华为商城</title>
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/sang_mobile.css">
+</head>
+<body>
+  <div class="sang_app">
+    <header class="sang_topbar">
+      <a class="sang_topbar_back" href="home.html"><i class="ri-arrow-left-s-line"></i></a>
+      <div style="flex:1;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;background:#f2f3f5;">
+        <i class="ri-search-line" style="color:#8b909a;"></i>
+        <input id="sang_kw" type="search" placeholder="搜索商品名称、分类" style="flex:1;border:none;background:transparent;outline:none;font-size:14px;">
+      </div>
+      <button id="sang_do_search" type="button" style="border:none;background:transparent;color:var(--sang_red);font-size:14px;font-weight:600;">搜索</button>
+    </header>
+
+    <!-- 搜索前：历史 + 热门 -->
+    <div id="sang_search_panel">
+      <section class="sang_section">
+        <div class="sang_section_head">
+          <h3>搜索历史</h3>
+          <button id="sang_clear_history" type="button" style="border:none;background:none;color:#8b909a;font-size:12px;">
+            <i class="ri-delete-bin-line"></i> 清空
+          </button>
+        </div>
+        <div id="sang_history" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </section>
+
+      <section class="sang_section">
+        <div class="sang_section_head"><h3>热门搜索</h3></div>
+        <div id="sang_hot_words" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </section>
+    </div>
+
+    <!-- 搜索结果 -->
+    <div id="sang_result_panel" style="display:none;">
+      <div id="sang_result_count" style="padding:12px 14px 4px;font-size:12px;color:#8b909a;"></div>
+      <div class="sang_goods_grid" id="sang_result" style="padding:0 12px 20px;"></div>
+    </div>
+
+    <nav id="sang_tabbar"></nav>
+  </div>
+
+  <script src="js/sang_common.js"></script>
+  <script src="js/sang_search.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：购物车页（数量调整、删除、提交订单）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>购物车 | 华为商城</title>
+  <link rel="stylesheet" href="css/remixicon.css">
+  <link rel="stylesheet" href="css/sang_mobile.css">
+  <style>
+    .sang_cart_check {
+      width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #c4c7cf;
+      display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+      color: #fff; font-size: 13px; transition: .2s;
+    }
+    .sang_cart_check--on { background: var(--sang_red); border-color: var(--sang_red); }
+  </style>
+</head>
+<body>
+  <div class="sang_app">
+    <header class="sang_topbar">
+      <a class="sang_topbar_back" href="home.html"><i class="ri-arrow-left-s-line"></i></a>
+      <h1 class="sang_topbar_title">购物车</h1>
+      <button id="sang_cart_manage" class="sang_topbar_action" type="button">管理</button>
+    </header>
+
+    <div id="sang_cart_list" class="sang_section" style="padding-bottom:100px;"></div>
+
+    <div class="sang_cart_bar" id="sang_cart_bar">
+      <div style="flex:1;font-size:13px;color:#5c616c;">
+        合计：<span class="sang_price" style="display:inline;"><em>¥</em><strong id="sang_cart_total">0.00</strong></span>
+      </div>
+      <button id="sang_cart_submit" class="sang_btn" type="button" style="padding:0 26px;">提交订单</button>
+    </div>
+
+    <nav id="sang_tabbar"></nav>
+  </div>
+
+  <script src="js/sang_common.js"></script>
+  <script src="js/sang_cart.js"></script>
+</body>
+</html>

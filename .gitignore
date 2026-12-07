@@ -19,3 +19,6 @@ Thumbs.db
 logs/
 *.log
 .cache/
+
+# 编辑器临时产物（预览压缩包）
+.trae-html-share-packages/

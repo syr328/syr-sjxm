@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：后台商品管理页（列表搜索分页、新增、编辑、删除）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品管理 | 华为商城后台</title>
+  <link rel="stylesheet" href="../css/remixicon.css">
+  <link rel="stylesheet" href="../css/sang_admin.css">
+</head>
+<body>
+  <div class="sang_admin">
+    <aside class="sang_admin_aside" id="sang_admin_aside"></aside>
+    <main class="sang_admin_main">
+      <div class="sang_admin_topbar">
+        <h1 id="sang_admin_title">商品管理</h1>
+        <div class="sang_admin_user" id="sang_admin_user"></div>
+      </div>
+
+      <div class="sang_admin_toolbar">
+        <div class="sang_admin_search">
+          <i class="ri-search-line" style="color:#8b909a;"></i>
+          <input id="sang_kw" type="text" placeholder="搜索商品名称 / 副标题">
+        </div>
+        <button class="sang_admin_btn sang_admin_btn--ghost" id="sang_search_btn" type="button"><i class="ri-search-line"></i>搜索</button>
+        <button class="sang_admin_btn sang_admin_btn--ghost" id="sang_reset_btn" type="button">重置</button>
+        <span class="sang_admin_spacer"></span>
+        <button class="sang_admin_btn" id="sang_add_btn" type="button"><i class="ri-add-line"></i>新增商品</button>
+      </div>
+
+      <div class="sang_admin_tablewrap">
+        <table class="sang_admin_table">
+          <thead>
+            <tr>
+              <th>ID</th><th>封面</th><th>商品名称</th><th>分类</th><th>价格</th><th>库存</th><th>销量</th><th>热销</th><th>状态</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="sang_table_body"></tbody>
+        </table>
+        <div class="sang_admin_pager">
+          <span id="sang_page_info">共 0 条</span>
+          <button class="sang_admin_btn sang_admin_btn--ghost sang_admin_btn--sm" id="sang_prev_btn" type="button">上一页</button>
+          <button class="sang_admin_btn sang_admin_btn--ghost sang_admin_btn--sm" id="sang_next_btn" type="button">下一页</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="sang_admin_modal" id="sang_modal">
+    <div class="sang_admin_modal_box">
+      <h3 id="sang_modal_title">新增商品</h3>
+      <form class="sang_admin_form" id="sang_product_form">
+        <input type="hidden" id="sang_edit_id">
+        <div>
+          <label>商品名称 *</label>
+          <input id="sang_form_name" type="text" required>
+        </div>
+        <div>
+          <label>所属分类 *</label>
+          <select id="sang_form_category" required></select>
+        </div>
+        <div>
+          <label>售价（元）*</label>
+          <input id="sang_form_price" type="number" min="0" step="0.01" required>
+        </div>
+        <div>
+          <label>原价（元）</label>
+          <input id="sang_form_original" type="number" min="0" step="0.01">
+        </div>
+        <div class="sang_admin_full">
+          <label>副标题</label>
+          <input id="sang_form_subtitle" type="text">
+        </div>
+        <div class="sang_admin_full">
+          <label>封面图路径 *（如 images/products/sang_mate60pro.jpg）</label>
+          <input id="sang_form_cover" type="text" required>
+        </div>
+        <div>
+          <label>库存</label>
+          <input id="sang_form_stock" type="number" min="0" value="100">
+        </div>
+        <div>
+          <label>销量</label>
+          <input id="sang_form_sales" type="number" min="0" value="0">
+        </div>
+        <div>
+          <label>标签（逗号分隔）</label>
+          <input id="sang_form_tags" type="text" placeholder="5G,卫星通话">
+        </div>
+        <div>
+          <label>规格</label>
+          <input id="sang_form_specs" type="text" placeholder="12GB+512GB">
+        </div>
+        <div class="sang_admin_full">
+          <label>商品描述</label>
+          <textarea id="sang_form_description"></textarea>
+        </div>
+        <div>
+          <label>是否热销</label>
+          <select id="sang_form_hot"><option value="0">否</option><option value="1">是</option></select>
+        </div>
+        <div>
+          <label>状态</label>
+          <select id="sang_form_status"><option value="1">上架</option><option value="0">下架</option></select>
+        </div>
+        <div class="sang_admin_modal_footer sang_admin_full">
+          <button class="sang_admin_btn sang_admin_btn--ghost" id="sang_cancel_btn" type="button">取消</button>
+          <button class="sang_admin_btn" id="sang_save_btn" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/sang_admin.js"></script>
+  <script src="../js/sang_admin_products.js"></script>
+</body>
+</html>

@@ -24,12 +24,22 @@ sang_app.use((sang_req, sang_res, sang_next) => {
   sang_next();
 });
 
+// 访问根路径时直接进入移动端商城首页（项目门户仍可通过 /index.html 访问）
+sang_app.get('/', (sang_req, sang_res) => {
+  sang_res.redirect('/home.html');
+});
+
 // 托管前端静态页面
 sang_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // 业务接口路由（统一 /api 前缀）
-const sang_database_route = require('./routes/sang_database_route');
-sang_app.use('/api/sang_database', sang_database_route);
+sang_app.use('/api/sang_database', require('./routes/sang_database_route'));
+sang_app.use('/api/sang_product', require('./routes/sang_product_route'));
+sang_app.use('/api/sang_category', require('./routes/sang_category_route'));
+sang_app.use('/api/sang_user', require('./routes/sang_user_route'));
+sang_app.use('/api/sang_order', require('./routes/sang_order_route'));
+sang_app.use('/api/sang_ai', require('./routes/sang_ai_route'));
+sang_app.use('/api/sang_admin', require('./routes/sang_admin_route'));
 
 // 统一 404 处理
 sang_app.use((sang_req, sang_res) => {
