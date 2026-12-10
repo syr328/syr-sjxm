@@ -24,9 +24,9 @@ sang_app.use((sang_req, sang_res, sang_next) => {
   sang_next();
 });
 
-// 访问根路径时直接进入移动端商城首页（项目门户仍可通过 /index.html 访问）
+// 访问根路径时直接进入移动端商城首页（项目门户可通过 /portal.html 访问）
 sang_app.get('/', (sang_req, sang_res) => {
-  sang_res.redirect('/home.html');
+  sang_res.redirect('/index.html');
 });
 
 // 托管前端静态页面

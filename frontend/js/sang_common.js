@@ -136,7 +136,7 @@
 
   // ---------- 底部导航 ----------
   const sang_tab_items = [
-    { key: 'home', href: 'home.html', icon: 'ri-home-2-line', text: '首页' },
+    { key: 'home', href: 'index.html', icon: 'ri-home-2-line', text: '首页' },
     { key: 'list', href: 'list.html', icon: 'ri-apps-2-line', text: '分类' },
     { key: 'chat', href: 'ai-chat.html', icon: 'ri-robot-2-line', text: 'AI客服' },
     { key: 'cart', href: 'cart.html', icon: 'ri-shopping-cart-2-line', text: '购物车' },

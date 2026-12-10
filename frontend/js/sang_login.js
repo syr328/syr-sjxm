@@ -25,7 +25,7 @@
     if (sang_back && /^[a-zA-Z0-9_\-]+\.html/.test(sang_back)) {
       location.href = sang_back;
     } else {
-      location.href = 'home.html';
+      location.href = 'index.html';
     }
   }
 

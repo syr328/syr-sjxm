@@ -162,7 +162,7 @@
         sang_openInfo(
           '购车订单',
           `<p class="sang_info_tip" style="margin-top:0;">暂无购车订单。华为商城已支持问界、智界等车型的在线预约试驾。</p>
-           <div class="sang_info_actions"><a class="sang_info_btn" style="display:inline-flex;align-items:center;" href="home.html">去商城看看</a></div>`
+           <div class="sang_info_actions"><a class="sang_info_btn" style="display:inline-flex;align-items:center;" href="index.html">去商城看看</a></div>`
         );
       }
     });

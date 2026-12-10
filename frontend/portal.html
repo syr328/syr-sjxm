@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!--
+  姓名：桑英锐 | 学号：24006380212 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：华为商城 App 项目门户（项目信息 + 页面导航）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华为商城 App | 桑英锐 24006380212</title>
+  <link rel="stylesheet" href="css/sang_style.css">
+</head>
+<body>
+  <!-- 背景动画与光晕 -->
+  <canvas class="sang_canvas"></canvas>
+  <div class="sang_glow"></div>
+
+  <main class="sang_main">
+    <!-- 项目信息 -->
+    <header class="sang_header">
+      <div class="sang_brand">
+        <span class="sang_brand_mark"></span>
+        <span>HUAWEI MALL</span>
+        <span class="sang_brand_tag">课程设计 · 模仿类</span>
+      </div>
+
+      <h1 class="sang_title">华为商城 App</h1>
+
+      <p class="sang_desc">
+        以华为商城 App 为原型，使用原生 HTML / CSS / JavaScript 与 Node.js + Express 构建的电商项目。
+      </p>
+
+      <ul class="sang_meta">
+        <li>
+          <span class="sang_meta_label">姓名</span>
+          <strong>桑英锐</strong>
+        </li>
+        <li>
+          <span class="sang_meta_label">学号</span>
+          <strong>24006380212</strong>
+        </li>
+        <li>
+          <span class="sang_meta_label">项目名称</span>
+          <strong>华为商城 App</strong>
+        </li>
+        <li>
+          <span class="sang_meta_label">项目类别</span>
+          <strong>模仿</strong>
+        </li>
+      </ul>
+    </header>
+
+    <!-- 页面导航 -->
+    <nav class="sang_nav">
+      <div class="sang_nav_head">
+        <h2>页面导航</h2>
+        <span class="sang_nav_count">共 15 个页面</span>
+      </div>
+
+      <div class="sang_nav_grid">
+        <a class="sang_nav_card" href="index.html">
+          <span class="sang_nav_index">01</span>
+          <h3>商城首页</h3>
+          <p>轮播 Banner、分类金刚区、热销推荐与猜你喜欢，底部五栏导航。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="list.html">
+          <span class="sang_nav_index">02</span>
+          <h3>商品分类列表</h3>
+          <p>分类筛选、销量/价格排序、分页加载商品。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="search.html">
+          <span class="sang_nav_index">03</span>
+          <h3>商品搜索</h3>
+          <p>搜索历史、热门关键词与搜索结果展示。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="cart.html">
+          <span class="sang_nav_index">04</span>
+          <h3>购物车</h3>
+          <p>购物车管理、数量调整、勾选结算并真实提交订单。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="login.html">
+          <span class="sang_nav_index">05</span>
+          <h3>用户登录</h3>
+          <p>图形验证码校验、JWT 登录与登录后回跳。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="register.html">
+          <span class="sang_nav_index">06</span>
+          <h3>用户注册</h3>
+          <p>用户名、手机号校验，图形验证码，密码 bcrypt 加密存储。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="profile.html">
+          <span class="sang_nav_index">07</span>
+          <h3>我的（模仿截图）</h3>
+          <p>高保真模仿华为商城 App「我的」页面，含积分、订单、常用服务等。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="ai-chat.html">
+          <span class="sang_nav_index">08</span>
+          <h3>AI 导购客服</h3>
+          <p>接入大模型的真实 AI 客服，基于知识库回答并推荐商品。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="admin/login.html">
+          <span class="sang_nav_index">09</span>
+          <h3>后台登录</h3>
+          <p>管理员账号登录，图形验证码校验，JWT 管理员鉴权。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="admin/dashboard.html">
+          <span class="sang_nav_index">10</span>
+          <h3>后台仪表盘</h3>
+          <p>商品/分类/用户/订单统计与 ECharts 可视化图表。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="admin/products.html">
+          <span class="sang_nav_index">11</span>
+          <h3>商品管理</h3>
+          <p>商品列表搜索分页、新增、编辑、删除。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="admin/categories.html">
+          <span class="sang_nav_index">12</span>
+          <h3>分类管理</h3>
+          <p>分类列表搜索分页、新增、编辑、删除。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="admin/users.html">
+          <span class="sang_nav_index">13</span>
+          <h3>用户管理</h3>
+          <p>用户列表搜索分页、编辑资料、删除用户。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="database.html">
+          <span class="sang_nav_index">14</span>
+          <h3>数据库连接测试</h3>
+          <p>输入数据库用户名与密码，测试后端能否成功连接 MySQL。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+
+        <a class="sang_nav_card" href="portal.html">
+          <span class="sang_nav_index">15</span>
+          <h3>项目门户</h3>
+          <p>项目入口，展示项目基本信息与全部已完成页面的导航入口。</p>
+          <span class="sang_nav_arrow">→</span>
+        </a>
+      </div>
+
+      <p class="sang_nav_tip">商品详情页（detail.html）未单独列出，可从首页、列表或搜索结果进入。</p>
+    </nav>
+
+    <!-- 页脚 -->
+    <footer class="sang_footer">
+      <span>桑英锐 · 24006380212</span>
+      <span>高级网页设计 · 2026</span>
+    </footer>
+  </main>
+
+  <script src="js/sang_canvas.js"></script>
+  <script>
+    console.log('[华为商城 App] 首页加载完成', {
+      sang_project: '华为商城 App',
+      sang_author: '桑英锐',
+      sang_student_id: '24006380212',
+      sang_category: '模仿'
+    });
+  </script>
+</body>
+</html>

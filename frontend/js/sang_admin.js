@@ -119,7 +119,7 @@
           )
           .join('') +
         '<div class="sang_admin_gap"></div>' +
-        `<a class="sang_admin_nav" href="../home.html" target="_blank"><i class="ri-external-link-line"></i><span>返回前台</span></a>` +
+        `<a class="sang_admin_nav" href="../index.html" target="_blank"><i class="ri-external-link-line"></i><span>返回前台</span></a>` +
         `<a class="sang_admin_nav" href="javascript:;" id="sang_admin_logout"><i class="ri-logout-box-r-line"></i><span>退出登录</span></a>`;
       document.getElementById('sang_admin_logout').addEventListener('click', () => {
         if (confirm('确定退出后台登录吗？')) {
