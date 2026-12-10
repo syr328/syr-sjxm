@@ -14,7 +14,8 @@
 ```
 24006380212-桑英锐/
 ├── frontend/              前端（原生 HTML / CSS / JavaScript）
-│   ├── index.html         项目首页（项目信息 + 页面导航）
+│   ├── index.html         商城首页（轮播、分类、推荐商品）
+│   ├── portal.html        项目门户（项目信息 + 全部页面导航）
 │   ├── css/               样式
 │   ├── js/                脚本
 │   ├── fonts/             iconfont 图标文件
@@ -27,7 +28,7 @@
 │   ├── models/            数据模型
 │   └── .env               数据库凭据（不提交到仓库）
 ├── AGENTS.md              项目开发规范
-└── readme.md              项目说明
+└── README.md              项目说明
 ```
 
 ## 运行方式
@@ -68,8 +69,8 @@ node backend/sql/sang_run_sql.js
 
 | 页面 | 说明 |
 | --- | --- |
-| frontend/index.html | 项目门户，全部页面导航入口 |
-| frontend/home.html | 商城首页（轮播、分类、热销、猜你喜欢） |
+| frontend/index.html | 商城首页（轮播、分类、热销、猜你喜欢），根路径默认进入 |
+| frontend/portal.html | 项目门户，全部页面导航入口 |
 | frontend/list.html | 商品分类列表（筛选、排序、分页） |
 | frontend/detail.html | 商品详情（AI 评价摘要、评价、相关推荐） |
 | frontend/search.html | 商品搜索（历史、热门词、结果） |

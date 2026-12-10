@@ -40,6 +40,14 @@
 姓名：桑英锐 | 学号：24006380212 | 时间：yyyy-mm-dd | 大模型：{本次使用的大模型名称}
 ```
 
+## 代码风格
+
+- JavaScript 统一 ES6+ 语法，脚本首行 `'use strict'`，只用 `const` / `let`，不使用 `var`
+- 缩进 2 个空格，语句以分号结尾，字符串统一单引号（JSON 与 HTML 属性除外）
+- 前后端函数职责单一，公共逻辑分别抽到 `frontend/js/sang_common.js` 与后端工具模块
+- 后端控制器只做参数校验与响应组装，数据库访问统一使用 `backend/config/sang_db.js` 连接池
+- 变量与函数一律使用小写下划线风格并带 `sang_` 前缀，禁止无意义命名
+
 ## 记录文件（一律追加写入，禁止覆盖已有内容）
 
 - `sangyingrui_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加记录
@@ -60,5 +68,5 @@
 ## 前端约定
 
 - 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` / `console.error`）
-- 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；
+- 新建 HTML 页面后，在 `frontend/portal.html` 中追加超链接入口；
   文件名包含 `detail` 的页面除外

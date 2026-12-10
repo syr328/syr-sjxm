@@ -80,3 +80,27 @@ http://localhost:8212这个一打开为什么是pc端而不是移动端
 ```text
 把图一这个头像换成我的
 ```
+
+---
+
+## 2026-11-30 14:10 | DeepSeek-V4.1-Flash
+
+```text
+（一）在当前项目根目录创建 AGENTS.md 并写入规则（项目结构/命名注释/记录文件/前端约定，凭据只进 backend/.env）
+```
+
+---
+
+## 2026-12-07 15:10 | DeepSeek-V4.1-Flash
+
+```text
+启动后端
+```
+
+---
+
+## 2026-12-10 13:20 | DeepSeek-V4.1-Flash
+
+```text
+`https://github.com/syr328/syr-sjxm`该项目上传到这个网址里
+```
