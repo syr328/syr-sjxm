@@ -52,10 +52,11 @@ select {
   color: inherit;
 }
 
-/* 手机外壳 */
+/* 手机外壳（宽度自适应，铺满视口） */
 .sang_app {
   position: relative;
-  max-width: 480px;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   margin: 0 auto;
   padding-bottom: 64px;
@@ -430,7 +431,7 @@ select {
   z-index: 30;
   display: flex;
   width: 100%;
-  max-width: 480px;
+  max-width: 100%;
   transform: translateX(-50%);
   background: rgba(255, 255, 255, 0.97);
   border-top: 1px solid var(--sang_line);
@@ -758,7 +759,7 @@ select {
   align-items: center;
   gap: 10px;
   width: 100%;
-  max-width: 480px;
+  max-width: 100%;
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   background: rgba(255, 255, 255, 0.98);
@@ -833,7 +834,7 @@ select {
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  max-width: 480px;
+  max-width: 100%;
   padding: 10px 14px;
   transform: translateX(-50%);
   background: #fff;
@@ -920,7 +921,7 @@ select {
   align-items: center;
   gap: 8px;
   width: 100%;
-  max-width: 480px;
+  max-width: 100%;
   padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   background: #fff;
@@ -1014,12 +1015,4 @@ select {
   cursor: pointer;
 }
 
-@media (min-width: 520px) {
-  .sang_app {
-    margin-top: 18px;
-    margin-bottom: 18px;
-    min-height: calc(100vh - 36px);
-    border-radius: 20px;
-    overflow: hidden;
-  }
-}
+
