@@ -190,6 +190,51 @@ async function sang_adminLogin(sang_req, sang_res) {
   }
 }
 
+// 管理员注册：POST /api/sang_admin/register（需管理员注册码，注册后即可登录后台）
+async function sang_adminRegister(sang_req, sang_res) {
+  const { username, password, nickname, phone, inviteCode, captchaId, captcha } = sang_req.body;
+
+  if (!sang_verifyCaptcha(captchaId, captcha)) {
+    sang_res.sangJson(1, '图形验证码错误或已过期');
+    return;
+  }
+  if (String(inviteCode || '').trim().toUpperCase() !== 'SANG-ADMIN-2026') {
+    sang_res.sangJson(1, '管理员注册码不正确');
+    return;
+  }
+  const sang_username = String(username || '').trim();
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(sang_username)) {
+    sang_res.sangJson(1, '管理员账号需为 3-20 位字母、数字或下划线');
+    return;
+  }
+  if (!password || String(password).length < 6) {
+    sang_res.sangJson(1, '密码长度不能少于 6 位');
+    return;
+  }
+  if (phone && !/^1[3-9]\d{9}$/.test(String(phone))) {
+    sang_res.sangJson(1, '手机号格式不正确');
+    return;
+  }
+
+  try {
+    const [sang_exists] = await sang_pool.query('SELECT id FROM sang_users WHERE username = ?', [sang_username]);
+    if (sang_exists.length > 0) {
+      sang_res.sangJson(1, '该账号已被注册');
+      return;
+    }
+    const sang_hash = await bcrypt.hash(String(password), 10);
+    const [sang_result] = await sang_pool.query(
+      'INSERT INTO sang_users (username, password, nickname, phone, points, member_level, role, status) VALUES (?, ?, ?, ?, 0, ?, 1, 1)',
+      [sang_username, sang_hash, String(nickname || sang_username).slice(0, 32), String(phone || ''), 'V0等级']
+    );
+    console.log('[管理员注册成功]', sang_username);
+    sang_res.sangJson(0, '注册成功，请登录后台', { id: sang_result.insertId, username: sang_username });
+  } catch (sang_err) {
+    console.error('[管理员注册失败]', sang_err.message);
+    sang_res.sangJson(1, '注册失败，请稍后重试');
+  }
+}
+
 // 当前登录用户信息：GET /api/sang_user/info
 async function sang_info(sang_req, sang_res) {
   try {
@@ -232,5 +277,6 @@ module.exports = {
   sang_register,
   sang_login,
   sang_adminLogin,
+  sang_adminRegister,
   sang_info
 };

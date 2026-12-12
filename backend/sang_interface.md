@@ -415,3 +415,39 @@
 | /api/sang_admin/user/list | GET | `page`、`size`、`kw` 示例：`?page=1&size=8&kw=斯辰` | `{ "code": 0, "msg": "查询成功", "data": { "total": 8, "page": 1, "size": 8, "list": [] } }` | 2026-12-07 14:10 |
 | /api/sang_admin/user/:id | PUT | 请求体示例：`{ "nickname": "斯辰", "phone": "13800000002", "points": 600, "member_level": "V3等级", "status": 1 }` | `{ "code": 0, "msg": "修改用户成功", "data": { "id": 2 } }` | 2026-12-07 14:10 |
 | /api/sang_admin/user/:id | DELETE | 路径参数 `id`；不能删除自己与管理员 | `{ "code": 0, "msg": "删除用户成功", "data": { "id": 9 } }` | 2026-12-07 14:10 |
+
+## POST /api/sang_admin/register
+
+- HTTP 方法：POST
+- 功能：管理员注册（role=1），需管理员注册码与图形验证码，注册成功后可登录后台
+- 请求参数：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| username | string | 是 | 3-20 位字母、数字或下划线，不可重复 |
+| password | string | 是 | 至少 6 位，bcrypt 加密存储 |
+| nickname | string | 否 | 昵称，默认同用户名 |
+| phone | string | 否 | 11 位手机号 |
+| inviteCode | string | 是 | 管理员注册码，固定为 `SANG-ADMIN-2026` |
+| captchaId | string | 是 | 验证码 ID |
+| captcha | string | 是 | 用户输入的验证码 |
+
+请求示例：
+
+```json
+{ "username": "sangadmin02", "password": "123456", "nickname": "运营管理员", "phone": "13800002222", "inviteCode": "SANG-ADMIN-2026", "captchaId": "sangcap_xxx", "captcha": "a1b2" }
+```
+
+响应示例（成功）：
+
+```json
+{ "code": 0, "msg": "注册成功，请登录后台", "data": { "id": 10, "username": "sangadmin02" } }
+```
+
+失败响应示例：
+
+```json
+{ "code": 1, "msg": "管理员注册码不正确", "data": {} }
+```
+
+- 修改时间：2026-12-10 14:57

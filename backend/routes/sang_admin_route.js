@@ -3,7 +3,7 @@
  * 文件说明：后台管理路由，统一挂在 /api/sang_admin 下（除登录外均需管理员 token）
  */
 const express = require('express');
-const { sang_adminLogin } = require('../controllers/sang_user_controller');
+const { sang_adminLogin, sang_adminRegister } = require('../controllers/sang_user_controller');
 const {
   sang_productList,
   sang_productCreate,
@@ -22,8 +22,9 @@ const { sang_auth, sang_admin_auth } = require('../middlewares/sang_auth');
 
 const sang_router = express.Router();
 
-// 管理员登录（不需要 token）
+// 管理员登录 / 注册（均不需要 token）
 sang_router.post('/login', sang_adminLogin);
+sang_router.post('/register', sang_adminRegister);
 
 // 以下接口均需管理员权限
 sang_router.use(sang_auth, sang_admin_auth);
