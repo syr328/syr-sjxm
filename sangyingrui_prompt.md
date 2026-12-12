@@ -104,3 +104,11 @@ http://localhost:8212这个一打开为什么是pc端而不是移动端
 ```text
 `https://github.com/syr328/syr-sjxm`该项目上传到这个网址里
 ```
+
+---
+
+## 2026-12-10 14:57 | DeepSeek-V4.1-Flash
+
+```text
+后台加个注册页
+```
