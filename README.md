@@ -9,6 +9,31 @@
 
 以华为商城 App 为原型（项目类别：模仿），使用原生 HTML / CSS / JavaScript 与 Node.js + Express + MySQL 实现的电商项目。
 
+## 项目概况
+
+- 选题：自拟题目，移动端，全栈（真实 Node.js + Express + MySQL 后端）
+- 前台 11 个页面：首页、分类列表、商品详情、搜索、购物车、登录、注册、我的、AI 客服、项目门户、数据库测试页
+- 后台 3 个管理实体：商品、分类、用户，均支持增删改查、搜索与分页，另含 ECharts 数据仪表盘
+- 前台 13 个接口，后端共 27 个接口，统一以 `/api/` 为前缀，统一返回 `{ code, msg, data }`
+- AI 功能：AI 导购客服（知识库检索增强 + 商品推荐）、商品评价摘要
+- 数据库 6 张表：`sang_users`、`sang_categories`、`sang_products`、`sang_reviews`、`sang_orders`、`sang_knowledge`，每张表均插入不少于 8 条测试数据
+
+## 技术架构
+
+| 层次 | 技术 | 说明 |
+| --- | --- | --- |
+| 前端 | 原生 HTML / CSS / JavaScript（ES6+） | 不使用框架与 CDN，移动端自适应布局；交互与轮播、tab、弹窗等均为原生实现 |
+| 后端 | Node.js + Express（RESTful + MVC） | 入口 `backend/sang_server.js`，端口 8212，`routes` / `controllers` / `models` / `services` 分层 |
+| 数据库 | MySQL 8.0 | 连接池 `backend/config/sang_db.js`，全部使用参数化查询 |
+| 鉴权 | JWT + bcrypt + SVG 验证码 | 登录签发 token，中间件 `middlewares/sang_auth.js` 校验，密码加盐哈希存储 |
+| AI | 硅基流动 SiliconFlow · DeepSeek-V4.1-Flash | `services/sang_llm.js` 调用，知识库检索增强（RAG） |
+| 可视化 | ECharts | 后台仪表盘订单趋势、订单状态、热销商品、分类分布 |
+
+## 项目发布
+
+- GitHub 仓库：<https://github.com/syr328/syr-sjxm>
+- 本地访问地址：<http://localhost:8212>
+
 ## 目录结构
 
 ```
