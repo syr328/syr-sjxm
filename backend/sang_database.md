@@ -10,7 +10,7 @@
 - 数据库名：`sang_huawei_mall`
 - 字符集：`utf8mb4`
 - 连接配置：`backend/.env` 中的 `DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`
-- 测试账号密码：普通用户 `sangxiaoyu / 123456`，管理员 `sangadmin / 123456`（数据库中存储 bcrypt 密文）
+- 测试账号密码：普通用户 `sangyingrui / 123456`，管理员 `sangadmin / 123456`（数据库中存储 bcrypt 密文）
 
 ## 完整 SQL
 
@@ -113,7 +113,7 @@ CREATE TABLE sang_knowledge (
 
 INSERT INTO sang_users (username, password, nickname, phone, points, member_level, role) VALUES
 ('sangadmin', '$2b$10$L4KQhSkbJXxMN6OjPt5DPO7JHKtkzhmcufulQgRGN7MWJUr0OJvLW', '商城管理员', '13800000001', 0, 'V5等级', 1),
-('sangxiaoyu', '$2b$10$L4KQhSkbJXxMN6OjPt5DPO7JHKtkzhmcufulQgRGN7MWJUr0OJvLW', '斯辰', '13800000002', 520, 'V3等级', 0),
+('sangyingrui', '$2b$10$L4KQhSkbJXxMN6OjPt5DPO7JHKtkzhmcufulQgRGN7MWJUr0OJvLW', '斯辰', '13800000002', 520, 'V3等级', 0),
 ('sangmengqi', '$2b$10$L4KQhSkbJXxMN6OjPt5DPO7JHKtkzhmcufulQgRGN7MWJUr0OJvLW', '梦琪', '13800000003', 120, 'V1等级', 0),
 ('sangzixuan', '$2b$10$L4KQhSkbJXxMN6OjPt5DPO7JHKtkzhmcufulQgRGN7MWJUr0OJvLW', '子轩', '13800000004', 880, 'V4等级', 0),
 ('sangyiran', '$2b$10$L4KQhSkbJXxMN6OjPt5DPO7JHKtkzhmcufulQgRGN7MWJUr0OJvLW', '依然', '13800000005', 60, 'V0等级', 0),

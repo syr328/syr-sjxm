@@ -90,7 +90,7 @@ node backend/sql/sang_run_sql.js
 
 | 角色 | 账号 | 密码 |
 | --- | --- | --- |
-| 普通用户 | sangxiaoyu | 123456 |
+| 普通用户 | sangyingrui | 123456 |
 | 管理员 | sangadmin | 123456 |
 
 ## AI 功能

@@ -116,7 +116,7 @@
 - 请求参数：
 
 ```json
-{ "username": "sangxiaoyu", "password": "123456", "captchaId": "sangcap_xxx", "captcha": "a1b2" }
+{ "username": "sangyingrui", "password": "123456", "captchaId": "sangcap_xxx", "captcha": "a1b2" }
 ```
 
 - 响应示例：
@@ -127,7 +127,7 @@
   "msg": "登录成功",
   "data": {
     "token": "eyJhbGciOiJIUzI1NiIs...",
-    "user": { "id": 2, "username": "sangxiaoyu", "nickname": "斯辰", "avatar": "images/avatar/sang_avatar.jpg", "points": 520, "member_level": "V3等级", "role": 0 }
+    "user": { "id": 2, "username": "sangyingrui", "nickname": "斯辰", "avatar": "images/avatar/sang_avatar.jpg", "points": 520, "member_level": "V3等级", "role": 0 }
   }
 }
 ```
@@ -148,7 +148,7 @@
   "code": 0,
   "msg": "查询成功",
   "data": {
-    "user": { "id": 2, "username": "sangxiaoyu", "nickname": "斯辰", "phone": "13800000002", "avatar": "images/avatar/sang_avatar.jpg", "points": 520, "member_level": "V3等级", "created_at": "2026-12-01T06:00:00.000Z" },
+    "user": { "id": 2, "username": "sangyingrui", "nickname": "斯辰", "phone": "13800000002", "avatar": "images/avatar/sang_avatar.jpg", "points": 520, "member_level": "V3等级", "created_at": "2026-12-01T06:00:00.000Z" },
     "orderCount": { "waitPay": 0, "waitReceive": 1, "waitReview": 1, "total": 4 }
   }
 }
